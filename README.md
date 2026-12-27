@@ -1,0 +1,15 @@
+# Above Treeline server
+
+Ski parties for [Above Treeline](https://games.marshellis.com/arcade/above-treeline/play): friends who type the same five-letter code see each other on the mountain (up to 8).
+
+It passes on numbers only: where a skier is, their colours, the weather, and which ready-made line they said (`PARTY` in the game's `lines.js`). There is no typing, and nothing is stored.
+Names come from the game pass; everybody else is "Skier 123".
+
+```
+npm install && npm test
+npm start          # listens on PORT (default 8080); play with ?server=ws://localhost:8080
+```
+
+## Deploy
+Merging to `main` tests, deploys to Fly when nobody is playing, and plays `flow.js` against the live server; if that fails the previous version comes back.
+By hand: `node <room-kit>/bin/deploy.mjs <this checkout>`. Never a bare `flyctl deploy`. `kit/` comes from [marshellis/room-kit](https://github.com/marshellis/room-kit): change it there, not here.

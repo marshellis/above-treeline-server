@@ -1,0 +1,14 @@
+name: Deploy to Fly.io
+
+# Everything is in marshellis/room-kit: a pull request is tested; main is tested, deployed when nobody is playing, and checked live.
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+jobs:
+  server:
+    uses: marshellis/room-kit/.github/workflows/server.yml@main
+    permissions: { contents: write }
+    secrets: { FLY_API_TOKEN: "${{ secrets.FLY_API_TOKEN }}" }

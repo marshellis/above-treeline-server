@@ -1,0 +1,8 @@
+{
+  "name": "above-treeline-server",
+  "version": "1.0.0",
+  "description": "Ski parties for Above Treeline: friends with the same code see each other on the mountain",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test test.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}
