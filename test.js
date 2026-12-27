@@ -23,3 +23,7 @@ test('an empty party waits for a lost player, then goes', async () => {
   const s = await start({ EMPTY_MS: '400' }); try {
     const a = await party(s); a.ws.close(); await a.closed(); await new Promise((r) => setTimeout(r, 100)); const b = await join(s, a.code5); assert.equal(b.in.type, 'party'); b.ws.close(); await b.closed(); await new Promise((r) => setTimeout(r, 700)); assert.equal((await join(s, a.code5)).in.why, 'gone');
   } finally { s.stop(); } });
+test('every mountain can have a party, and nowhere else', async () => { const s = await start(); try {
+  for (const m of ['abasin', 'copper', 'breck']) { const p = await player(s.url); p.say({ type: 'make', m, look }); assert.equal((await p.next((q) => q.type === 'party')).m, m); }
+  const p = await player(s.url); p.say({ type: 'make', m: 'the moon', look }); await new Promise((r) => setTimeout(r, 150)); assert.ok(!p.got.some((q) => q.type === 'party'));
+} finally { s.stop(); } });
