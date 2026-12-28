@@ -9,7 +9,7 @@ const { health, queryOf, send, protect, listen } = require('./kit/server');
 const ROOM = 'above-treeline', MOST = 8, LINES = 64, STATE = 24;
 const EMPTY_MS = Number(process.env.EMPTY_MS) || 90000;     // an empty party waits this long, for somebody whose wifi blinked
 const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ';                      // no vowels, so a code never spells a word
-const MOUNTAINS = ['abasin', 'copper', 'breck', 'keystone', 'vail'];   // the ids in the game's mountains.js
+const MOUNTAINS = ['abasin', 'copper', 'breck', 'keystone', 'vail', 'beaver'];   // the ids in the game's mountains.js
 const parties = new Map();                                    // code -> { code, m, wx: { i, at }, all: Map(id -> player) }
 let ids = 0;
 
