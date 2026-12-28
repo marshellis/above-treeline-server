@@ -12,7 +12,7 @@ const ROOM = 'above-treeline', MOST = 8, LINES = 64, STATE = 24, PALS = 50, KEY 
 const CALL_MS = Number(process.env.CALL_MS) || 8000;         // asking the same friend to come along again takes this long
 const EMPTY_MS = Number(process.env.EMPTY_MS) || 90000;     // an empty party waits this long, for somebody whose wifi blinked
 const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ';                      // no vowels, so a code never spells a word
-const MOUNTAINS = ['abasin', 'copper', 'breck', 'keystone', 'vail', 'beaver'];   // the ids in the game's mountains.js
+const MOUNTAINS = ['abasin', 'copper', 'breck', 'keystone', 'vail', 'beaver', 'park', 'jackson', 'zermatt', 'valdisere', 'stanton'];   // the ids in the game's mountains.js
 const parties = new Map();                                    // code -> { code, m, wx: { i, at }, all: Map(id -> player) }
 const pairs = new Map();                                      // key without its half -> Set(player): who is here with it
 let ids = 0;
