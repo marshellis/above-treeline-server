@@ -1,4 +1,5 @@
-// What the published game does, played by two pretend skiers: one starts a party, the other types the code, they see each other ski, talk and leave.
+// What the published game does, played by two pretend skiers: one starts a party, the other types the code, they see each other ski, talk, become friends and leave;
+// then one comes back without a code.
 // Part of the tests, and played against the live server after every deploy: node flow.js wss://above-treeline-server.fly.dev/
 const { player, live, assert } = require('./kit/try');
 
@@ -13,7 +14,11 @@ async function flow(url) {
   b.say({ type: 's', d: [0, 1.5, 2, 3] }); const s = await a.next((m) => m.type === 's'); assert.equal(s.id, pb.you); assert.deepEqual(s.d, [0, 1.5, 2, 3]);
   a.say({ type: 'say', i: 2 }); assert.equal((await b.next((m) => m.type === 'say')).i, 2);
   a.say({ type: 'wx', i: 0 }); assert.equal((await b.next((m) => m.type === 'wx')).i, 0);
-  a.ws.close(); assert.equal((await b.next((m) => m.type === 'out')).id, pa.you); b.ws.close(); await b.closed();
+  a.say({ type: 'ask', id: pb.you }); assert.equal((await b.next((m) => m.type === 'ask')).id, pa.you); b.say({ type: 'ask', id: pa.you });
+  const ka = (await a.next((m) => m.type === 'new')).k, kb = (await b.next((m) => m.type === 'new')).k; assert.equal(ka.slice(0, 32), kb.slice(0, 32)); assert.notEqual(ka, kb);
+  a.ws.close(); assert.equal((await b.next((m) => m.type === 'out')).id, pa.you); await b.next((m) => m.type === 'pal' && m.off);
+  const c = await player(url); c.say({ type: 'here', m: 'vail', f: [ka] }); const at = await c.next((m) => m.type === 'pal'); assert.deepEqual([at.k, at.id, at.m, at.p], [ka, pb.you, 'copper', 1]);
+  c.say({ type: 'with', k: ka, look }); assert.equal((await c.next((m) => m.type === 'party')).code, pa.code); await b.next((m) => m.type === 'in'); c.ws.close(); await c.closed(); b.ws.close(); await b.closed();
 }
 
 module.exports = { flow, look };
